@@ -1,0 +1,375 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f4f4f4;
+  color: #333;
+  line-height: 1.6;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+
+header {
+  padding: 1rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+header nav a {
+  color: #333;
+  padding: 10px 15px;
+  transition: opacity 0.3s ease;
+  opacity: 0.7;
+}
+header nav a:hover {
+  opacity: 1;
+}
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* ===========================
+   KATEGORI LISTE (index.html)
+   =========================== */
+
+.category_list_container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1.2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem 3rem;
+}
+
+/* Et enkelt kategorikort */
+.kategori-kort {
+  background-color: #e0f7fa;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  padding: 2rem 1.5rem;
+  text-align: center;
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+  cursor: pointer;
+}
+
+.kategori-kort:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+}
+
+.kategori-kort .ikon {
+  font-size: 2.5rem;
+  margin-bottom: 0.8rem;
+}
+
+.kategori-kort h2 {
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+/* ===========================
+   PRODUKT LISTE (productlist.html)
+   =========================== */
+
+.product_list_container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  grid-template-rows: auto 1fr auto; /* billede, info, pris */
+  gap: 1.5rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem 3rem;
+}
+
+.produkt-kort {
+  display: grid;
+  grid-template-rows: subgrid;
+  grid-row: span 3;
+  gap: 0;
+
+  background-color: #e0f7fa;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+  position: relative; /* bruges til badges (udsolgt/rabat) */
+}
+
+.produkt-kort:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+}
+
+.produkt-kort .produkt-billede {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  background-color: #e0e0e0;
+}
+.udsolgt_img {
+  filter: grayscale(100%);
+  opacity: 0.6;
+}
+
+.produkt-kort .produkt-info {
+  padding: 1rem;
+}
+
+.produkt-kort .produkt-brand {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: gray;
+  margin-bottom: 0.3rem;
+}
+
+.produkt-kort .produkt-navn {
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin-bottom: 0.6rem;
+}
+
+/* Pris-sektion */
+.produkt-kort .produkt-pris {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.produkt-kort .pris-normal {
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+
+/* Nedsat pris vises i orange */
+.produkt-kort .pris-nedsat {
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: yellow;
+}
+
+/* Original pris vises med streg igennem */
+.produkt-kort .pris-original {
+  font-size: 0.85rem;
+  color: gray;
+  text-decoration: line-through;
+}
+
+/* Badges for rabat og udsolgt */
+
+.badge {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  padding: 0.25rem 0.6rem;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Rød badge til rabat */
+.badge.nedsat {
+  background-color: pink;
+  color: white;
+}
+
+/* Grå badge til udsolgt */
+.badge.udsolgt {
+  background-color: red;
+  color: white;
+}
+
+/* Udsolgte kort bliver lidt gennemsigtige */
+.produkt-kort.udsolgt {
+  opacity: 0.75;
+}
+
+/* ===========================
+   PRODUKT DETALJE (product.html)
+   =========================== */
+.produkt-detalje {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2rem;
+  display: grid;
+  /* To kolonner: billede til venstre, info til højre */
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: start;
+}
+
+/* Billede-sektion */
+.produkt-detalje .billede-sektion img {
+  width: 100%;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Info-sektion */
+.produkt-detalje .info-sektion {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.produkt-detalje .brand-navn {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: gray;
+}
+
+.produkt-detalje h1 {
+  font-size: 1.8rem;
+  line-height: 1.3;
+}
+
+/* Pris på detalje-siden */
+.produkt-detalje .pris-boks {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.produkt-detalje .pris-stor {
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+
+.produkt-detalje .pris-stor.nedsat {
+  color: red;
+}
+
+.produkt-detalje .pris-gammel {
+  font-size: 1.1rem;
+  color: gray;
+  text-decoration: line-through;
+}
+
+.produkt-detalje .rabat-procent {
+  background-color: pink;
+  color: white;
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+/* Udsolgt besked */
+.udsolgt-besked {
+  background-color: #f0f0f0;
+  border-left: 4px solid red;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  color: red;
+  font-weight: 600;
+}
+
+/* Køb knap */
+.kob-knap {
+  background-color: blue;
+  color: white;
+  border: none;
+  padding: 0.9rem 2rem;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.kob-knap:hover {
+  background-color: #444;
+}
+
+/* Knap når produktet er udsolgt */
+.kob-knap:disabled {
+  background-color: red;
+  cursor: not-allowed;
+}
+
+/* Produkt detaljer tabel */
+.produkt-meta {
+  border-top: 1px solid lightgray;
+  padding-top: 1rem;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.5rem 1rem;
+  font-size: 0.9rem;
+}
+
+.produkt-meta .meta-label {
+  color: gray;
+  font-weight: 500;
+}
+
+/* Beskrivelse */
+.produkt-beskrivelse {
+  border-top: 1px solid lightgray;
+  padding-top: 1rem;
+  font-size: 0.95rem;
+  color: #444;
+}
+
+.produkt-beskrivelse h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+/* ===========================
+   RESPONSIVT DESIGN
+   =========================== */
+
+/* Tablet og mobil */
+@media (max-width: 768px) {
+  header {
+    flex-direction: column;
+    gap: 0.75rem;
+    text-align: center;
+  }
+
+  /* Produktdetalje: én kolonne på mobil */
+  .produkt-detalje {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    padding: 1rem;
+  }
+
+  .side-titel {
+    padding: 1.5rem 1rem 1rem;
+  }
+
+  .category_list_container,
+  .product_list_container {
+    padding: 0 1rem 2rem;
+  }
+}
+
+@media (max-width: 480px) {
+  /* Endnu mindre grid på meget små skærme */
+  .category_list_container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .product_list_container {
+    grid-template-columns: 1fr;
+  }
+}

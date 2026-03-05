@@ -34,7 +34,7 @@ fetch(`https://kea-alt-del.dk/t7/api/products?category=${category}`)
       //card content
 
       card.innerHTML = `
-    <img class="produkt-billede" src="${imageUrl}" alt="${product.productdisplayname}" />
+    <img class="produkt-billede ${product.soldout === 1 ? "udsolgt_img" : ""}" src="${imageUrl}" ... />
     ${badgeHTML}
     <div class="produkt-info">
       <p class="produkt-brand">${product.brandname}</p>

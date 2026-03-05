@@ -9,7 +9,7 @@ fetch(`https://kea-alt-del.dk/t7/api/products/${id}`)
     document.querySelector(".brand-navn").textContent = product.brandname;
     document.querySelector(".produkt-titel").textContent = product.productdisplayname;
 
-    // ✅ Image + grayscale if sold out — all in one place, inside .then()
+    //  Image + grayscale if sold out
     const img = document.querySelector("img");
     img.src = `https://kea-alt-del.dk/t7/images/webp/640/${product.id}.webp`;
     if (product.soldout === 1) {
@@ -65,7 +65,7 @@ fetch(`https://kea-alt-del.dk/t7/api/products/${id}`)
       <span>${product.usagetype}</span>
     `;
 
-    // Fill in the description (uses innerHTML because the API returns HTML tags)
+    // Fill in the description
     document.querySelector(".produkt-beskrivelse h3").textContent = "Beskrivelse";
     document.querySelector(".produkt-beskrivelse p").innerHTML = product.description;
   });
